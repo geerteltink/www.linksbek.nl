@@ -1,7 +1,7 @@
 {
   "name": "www.linksbek.nl",
   "description": "Wie schrijft die blijft",
-  "version": "1.0.53",
+  "version": "1.0.54",
   "author": "Geert Eltink",
   "license": "MIT",
   "main": "eleventy.config.js",
@@ -43,7 +43,7 @@
     "stylelint-order": "^9.0.0"
   },
   "dependencies": {
-    "markdown-it-footnote": "^4.0.0"
+    "markdown-it-footnote": "^4.1.0"
   },
   "allowScripts": {
     "sharp": true

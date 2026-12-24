@@ -26,7 +26,7 @@ TEMPLATE="./src/posts/${COLUMN_DATE:0:4}/$COLUMN_DATE.md"
 
 if [ ! -f $TEMPLATE ]; then
     echo "Creating a new template"
-    echo -e "---\ntitle: \"__TITLE__\"\ndate: \"$COLUMN_DATE\"\n---" > $TEMPLATE
+    echo -e "---\ntitle: \"__TITLE__\"\ndate: \"$COLUMN_DATE\"\n---\n\n<figure>\n  {% image \"./src/images/name.jpg\", \"Description\" %}\n</figure>\n\n" > $TEMPLATE
 fi;
 
 if [ -z "$2" ]; then

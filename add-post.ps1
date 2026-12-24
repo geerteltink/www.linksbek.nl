@@ -31,6 +31,10 @@ if (-not (Test-Path $TEMPLATE)) {
 title: "__TITLE__"
 date: "$COLUMN_DATE"
 ---
+
+<figure>
+  {% image "./src/images/name.jpg", "Description" %}
+</figure>
 "@
   Out-File -FilePath $TEMPLATE -InputObject $content -Encoding UTF8
 }

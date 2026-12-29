@@ -21,12 +21,13 @@ else
     git switch $BRANCH
 fi;
 
-TEMPLATE="./src/posts/${COLUMN_DATE:0:4}/$COLUMN_DATE.md"
-#COLUMN=content/posts/${COLUMN_DATE:0:4}/$COLUMN_DATE.md
+DIR="./src/posts/${COLUMN_DATE:0:4}/${COLUMN_DATE:5:2}"
+TEMPLATE="$DIR/$COLUMN_DATE.md"
 
-if [ ! -f $TEMPLATE ]; then
+if [ ! -f "$TEMPLATE" ]; then
     echo "Creating a new template"
-    echo -e "---\ntitle: \"__TITLE__\"\ndate: \"$COLUMN_DATE\"\n---\n\n<figure>\n  {% image \"./src/images/name.jpg\", \"Description\" %}\n</figure>\n\n" > $TEMPLATE
+    mkdir -p "$DIR"
+    echo -e "---\ntitle: \"__TITLE__\"\ndate: \"$COLUMN_DATE\"\n---\n\n<figure>\n  {% image \"./src/images/name.jpg\", \"Description\" %}\n</figure>\n\n" > "$TEMPLATE"
 fi;
 
 if [ -z "$2" ]; then

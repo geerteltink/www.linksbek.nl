@@ -22,10 +22,12 @@ if (-not $BRANCH_EXISTS) {
   git switch $BRANCH
 }
 
-$TEMPLATE = "./src/posts/{0}/$COLUMN_DATE.md" -f $COLUMN_DATE.Substring(0, 4)
+$DIR = "./src/posts/{0}/{1}" -f $COLUMN_DATE.Substring(0, 4), $COLUMN_DATE.Substring(5, 2)
+$TEMPLATE = "$DIR/$COLUMN_DATE.md"
 
 if (-not (Test-Path $TEMPLATE)) {
   Write-Host "Creating a new template"
+  New-Item -ItemType Directory -Path $DIR -Force | Out-Null
   $content = @"
 ---
 title: "__TITLE__"
